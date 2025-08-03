@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Say Cheese | Restaurant Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div class="login-container" id="login-section">
+            <div class="login-card">
+                <div class="login-logo">
+                    <i class="fas fa-cheese"></i>
+                </div>
+                <h1 class="login-title">SAY CHEESE Restaurant System</h1>
+                
+                <div class="login-form">
+                    <input type="text" class="form-input" id="username" placeholder="Username" required>
+                    <input type="password" class="form-input" id="password" placeholder="Password" required>
+                    <button class="btn" id="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    
+                    <div class="login-options">
+                        <a href="#" class="login-link" id="forgot-password">Forgot Password?</a>
+                        <a href="#" class="login-link" id="admin-login">Admin Login</a>
+                    </div>
+                </div>
+                
+                <div class="login-footer">
+                    <p>© 2025 Say Cheese Restaurant Management System</p>
+                    <p>Default Admin: admin | password: admin123</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main System View (hidden by default) -->
+        <div class="system-view" id="system-view">
+            <header>
+                <div class="logo-container">
+                    <div class="logo">SC</div>
+                    <div class="logo-text">SAY CHEESE</div>
+                </div>
+                <div class="header-controls">
+                    <div class="view-toggle">
+                        <button class="active" id="desktop-view"><i class="fas fa-desktop"></i> Desktop</button>
+                        <button id="mobile-view"><i class="fas fa-mobile-alt"></i> Mobile</button>
+                    </div>
+                    <select class="role-switch" id="role-switch">
+                        <option value="admin">Admin View</option>
+                        <option value="employee">Employee View</option>
+                    </select>
+                    <div class="notifications">
+                        <div class="notification-bell">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </div>
+                        <div class="notification-dropdown">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button class="btn small">Mark all as read</button>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Shift Starting Soon</h4>
+                                    <p>Your shift starts in 15 minutes. Please check in.</p>
+                                    <div class="notification-time">2 min ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>New Shift Schedule</h4>
+                                    <p>Your schedule for next week has been updated.</p>
+                                    <div class="notification-time">15 min ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-plane"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Vacation Approved</h4>
+                                    <p>Your vacation request for Aug 10-15 has been approved.</p>
+                                    <div class="notification-time">1 hour ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Shift Ending Soon</h4>
+                                    <p>Your shift ends in 15 minutes. Please check out.</p>
+                                    <div class="notification-time">Yesterday</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-info" id="user-profile">
+                        <div class="user-avatar">JD</div>
+                        <span id="user-display">John Doe (Employee)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="mobile-view">
+                <p>You're viewing the mobile version</p>
+                <div class="mobile-menu">
+                    <button><i class="fas fa-home"></i></button>
+                    <button><i class="fas fa-calendar-check"></i></button>
+                    <button><i class="fas fa-clock"></i></button>
+                    <button><i class="fas fa-user"></i></button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li class="active"><i class="fas fa-home"></i> Dashboard</li>
+                        <li><i class="fas fa-calendar-check"></i> Attendance</li>
+                        <li><i class="fas fa-clock"></i> Shift Schedule</li>
+                        <li><i class="fas fa-exchange-alt"></i> Shift Requests</li>
+                        <li><i class="fas fa-file-excel"></i> Reports</li>
+                        <li><i class="fas fa-file-invoice-dollar"></i> Salary Calculation</li>
+                        <li><i class="fas fa-file-invoice"></i> Salary Slips</li>
+                        <li><i class="fas fa-users"></i> Employees</li>
+                        <li><i class="fas fa-user"></i> My Profile</li>
+                        <li><i class="fas fa-cog"></i> Settings</li>
+                        <li><i class="fas fa-sign-out-alt" id="logout-btn"></i> Logout</li>
+                    </ul>
+                </div>
+                
+                <div class="content-area">
+                    <!-- Admin Dashboard View -->
+                    <div class="admin-dashboard">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Admin Dashboard</div>
+                            <div class="date-display">August 2, 2025</div>
+                        </div>
+                        
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-users" style="color: var(--primary-yellow);"></i>
+                                    <span>Total Employees</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">94%</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-percentage" style="color: var(--primary-yellow);"></i>
+                                    <span>Attendance Rate</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">156h</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-clock" style="color: var(--primary-yellow);"></i>
+                                    <span>Avg. Monthly Hours</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-exclamation-triangle" style="color: var(--primary-yellow);"></i>
+                                    <span>Pending Requests</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="overtime-info">
+                            <h4><i class="fas fa-info-circle"></i> Overtime Bonus Policy</h4>
+                            <ul>
+                                <li>Work after 20:00 receives 25% bonus per minute</li>
+                                <li>Base hourly rate: €15/hour (default)</li>
+                                <li>Overtime rate: €18.75/hour</li>
+                                <li>Example: 30 minutes overtime = €9.375 bonus</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Recent Activity</div>
+                            </div>
+                            <div class="attendance-history">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Employee</th>
+                                            <th>Date</th>
+                                            <th>Activity</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>John Doe</td>
+                                            <td>Aug 1, 2025</td>
+                                            <td>Shift change request</td>
+                                            <td><span class="status-badge status-pending">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sarah Smith</td>
+                                            <td>Aug 1, 2025</td>
+                                            <td>Leave request</td>
+                                            <td><span class="status-badge status-approved">Approved</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Michael Brown</td>
+                                            <td>Jul 31, 2025</td>
+                                            <td>Attendance submitted</td>
+                                            <td><span class="status-badge status-present">Present</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Salary Calculation View -->
+                    <div class="salary-calculation-view" style="display:none;">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Salary Calculation</div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Calculate Employee Salary</div>
+                            </div>
+                            
+                            <div class="attendance-form">
+                                <div class="form-group">
+                                    <label for="employee-select">Select Employee</label>
+                                    <select id="employee-select">
+                                        <option value="">Select Employee</option>
+                                        <option value="1">John Doe (Head Chef)</option>
+                                        <option value="2">Sarah Smith (Server)</option>
+                                        <option value="3">Michael Brown (Sous Chef)</option>
+                                        <option value="4">Emma Johnson (Manager)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="salary-month">Salary Month</label>
+                                    <select id="salary-month">
+                                        <option value="aug">August 2025</option>
+                                        <option value="jul">July 2025</option>
+                                        <option value="jun">June 2025</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="hourly-wage">Hourly Wage (€)</label>
+                                    <input type="number" id="hourly-wage" value="15.00" step="0.5">
+                                </div>
+                                
+                                <div class="form-group" style="justify-content: flex-end;">
+                                    <button class="btn" id="calculate-salary-btn"><i class="fas fa-calculator"></i> Calculate Salary</button>
+                                </div>
+                            </div>
+                            
+                            <div class="salary-breakdown" style="display:none;" id="salary-breakdown">
+                                <h3>Salary Breakdown for <span id="employee-name">John Doe</span></h3>
+                                <p>Month: <span id="salary-month-display">August 2025</span></p>
+                                
+                                <div class="salary-row">
+                                    <div>Total Regular Hours:</div>
+                                    <div>160 hours</div>
+                                </div>
+                                
+                                <div class="salary-row">
+                                    <div>Regular Hourly Rate:</div>
+                                    <div>€15.00/hour</div>
+                                </div>
+                                
+                                <div class="salary-row">
+                                    <div>Regular Salary:</div>
+                                    <div>€2,400.00</div>
+                                </div>
+                                
+                                <div class="salary-row overtime">
+                                    <div>Overtime Hours (after 20:00):</div>
+                                    <div>12.5 hours</div>
+                                </div>
+                                
+                                <div class="salary-row overtime">
+                                    <div>Overtime Rate (25% bonus):</div>
+                                    <div>€18.75/hour</div>
+                                </div>
+                                
+                                <div class="salary-row overtime">
+                                    <div>Overtime Bonus:</div>
+                                    <div>€234.38</div>
+                                </div>
+                                
+                                <div class="salary-row total">
+                                    <div>Total Gross Salary:</div>
+                                    <div>€2,634.38</div>
+                                </div>
+                                
+                                <div style="margin-top: 25px;">
+                                    <button class="btn" id="export-excel-btn"><i class="fas fa-file-excel"></i> Export to Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Attendance Details</div>
+                            </div>
+                            <div class="attendance-history">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Start Time</th>
+                                            <th>End Time</th>
+                                            <th>Break</th>
+                                            <th>Regular Hours</th>
+                                            <th>Overtime</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Aug 1, 2025</td>
+                                            <td>19:00</td>
+                                            <td>20:30</td>
+                                            <td>15 min</td>
+                                            <td>1.25h</td>
+                                            <td>0.5h</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Jul 31, 2025</td>
+                                            <td>19:30</td>
+                                            <td>21:45</td>
+                                            <td>20 min</td>
+                                            <td>1.92h</td>
+                                            <td>1.75h</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Jul 30, 2025</td>
+                                            <td>18:00</td>
+                                            <td>20:15</td>
+                                            <td>30 min</td>
+                                            <td>1.75h</td>
+                                            <td>0.25h</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Jul 29, 2025</td>
+                                            <td>18:00</td>
+                                            <td>22:00</td>
+                                            <td>30 min</td>
+                                            <td>3.5h</td>
+                                            <td>2.0h</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Dashboard View -->
+                    <div class="employee-dashboard" style="display:none;">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Employee Dashboard</div>
+                            <div class="date-display">August 2, 2025</div>
+                        </div>
+                        
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-value">156h</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-calendar-alt" style="color: var(--primary-yellow);"></i>
+                                    <span>Monthly Hours</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">94%</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-percentage" style="color: var(--primary-yellow);"></i>
+                                    <span>Attendance Rate</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">6.5h</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-clock" style="color: var(--primary-yellow);"></i>
+                                    <span>Avg. Daily Hours</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">
+                                    <i class="fas fa-exclamation-triangle" style="color: var(--primary-yellow);"></i>
+                                    <span>Pending Requests</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Salary Estimator</div>
+                            </div>
+                            <div class="salary-estimator">
+                                <div class="attendance-form">
+                                    <div class="form-group">
+                                        <label for="estimator-month">Select Month</label>
+                                        <select id="estimator-month">
+                                            <option value="aug">August 2025</option>
+                                            <option value="jul">July 2025</option>
+                                            <option value="jun">June 2025</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="estimator-wage">Your Hourly Wage (€)</label>
+                                        <input type="number" id="estimator-wage" value="15.00" step="0.5">
+                                    </div>
+                                    
+                                    <div class="form-group" style="justify-content: flex-end;">
+                                        <button class="btn" id="estimate-salary-btn"><i class="fas fa-calculator"></i> Estimate Salary</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="estimator-result" id="estimator-result">
+                                    <h3>Salary Estimate for <span id="estimate-month">August 2025</span></h3>
+                                    
+                                    <div class="salary-row">
+                                        <div>Estimated Regular Hours:</div>
+                                        <div>160 hours</div>
+                                    </div>
+                                    
+                                    <div class="salary-row">
+                                        <div>Hourly Wage:</div>
+                                        <div>€15.00/hour</div>
+                                    </div>
+                                    
+                                    <div class="salary-row">
+                                        <div>Regular Salary:</div>
+                                        <div>€2,400.00</div>
+                                    </div>
+                                    
+                                    <div class="salary-row overtime">
+                                        <div>Estimated Overtime:</div>
+                                        <div>12.5 hours</div>
+                                    </div>
+                                    
+                                    <div class="salary-row overtime">
+                                        <div>Overtime Bonus:</div>
+                                        <div>€234.38</div>
+                                    </div>
+                                    
+                                    <div class="salary-row total">
+                                        <div>Total Estimated Salary:</div>
+                                        <div>€2,634.38</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Today's Shift</div>
+                                <div class="status-badge status-approved">Scheduled</div>
+                            </div>
+                            <div class="attendance-form">
+                                <!-- Start Time Picker -->
+                                <div class="form-group">
+                                    <label for="start-time">Start Time</label>
+                                    <div class="time-picker-container">
+                                        <div class="time-display" id="start-time-display">
+                                            <span>19:00</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <div class="time-picker" id="start-time-picker">
+                                            <div class="time-columns">
+                                                <div class="time-column" id="start-hours">
+                                                    <!-- Hours will be populated by JS -->
+                                                </div>
+                                                <div class="time-column" id="start-minutes">
+                                                    <!-- Minutes will be populated by JS -->
+                                                </div>
+                                            </div>
+                                            <div class="time-picker-actions">
+                                                <button class="time-picker-btn cancel">Cancel</button>
+                                                <button class="time-picker-btn confirm">Confirm</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- End Time Picker -->
+                                <div class="form-group">
+                                    <label for="end-time">End Time</label>
+                                    <div class="time-picker-container">
+                                        <div class="time-display" id="end-time-display">
+                                            <span>22:30</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <div class="time-picker" id="end-time-picker">
+                                            <div class="time-columns">
+                                                <div class="time-column" id="end-hours">
+                                                    <!-- Hours will be populated by JS -->
+                                                </div>
+                                                <div class="time-column" id="end-minutes">
+                                                    <!-- Minutes will be populated by JS -->
+                                                </div>
+                                            </div>
+                                            <div class="time-picker-actions">
+                                                <button class="time-picker-btn cancel">Cancel</button>
+                                                <button class="time-picker-btn confirm">Confirm</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Break Time Picker -->
+                                <div class="form-group">
+                                    <label for="break-time">Break Time</label>
+                                    <div class="break-time-picker">
+                                        <div class="break-option" data-minutes="0">None</div>
+                                        <div class="break-option" data-minutes="15">15 min</div>
+                                        <div class="break-option selected" data-minutes="30">30 min</div>
+                                        <div class="break-option" data-minutes="45">45 min</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group" style="justify-content: flex-end; grid-column: span 2;">
+                                    <button class="btn" style="margin-top: 24px;"><i class="fas fa-paper-plane"></i> Submit Attendance</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="break-info">
+                            <h4><i class="fas fa-info-circle"></i> Break Time Policy</h4>
+                            <ul>
+                                <li>Shifts longer than 6 hours: 30 min break required</li>
+                                <li>Shifts longer than 8 hours: 45 min break required</li>
+                                <li>Shifts under 6 hours: No break required</li>
+                                <li>You can adjust break time based on actual needs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="instruction-box">
+                            <h4><i class="fas fa-info-circle"></i> How to use the Time Picker</h4>
+                            <ul>
+                                <li>Click on any time field to open the scrollable picker</li>
+                                <li>Scroll through hours and minutes to select your desired time</li>
+                                <li>Click "Confirm" to set the time or "Cancel" to close</li>
+                                <li>For break time, simply click on the duration you need</li>
+                                <li>All times are automatically saved when you submit</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Management View -->
+                    <div class="employee-management-view" style="display:none;">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Employee Management</div>
+                            <button class="btn" id="add-employee-btn"><i class="fas fa-user-plus"></i> Add Employee</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Current Employees</div>
+                            </div>
+                            <div class="attendance-history">
+                                <table id="employees-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Position</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>EMP001</td>
+                                            <td>John Doe</td>
+                                            <td>Head Chef</td>
+                                            <td>john@saycheese.com</td>
+                                            <td>+49 123 456 789</td>
+                                            <td>
+                                                <button class="btn btn-secondary"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-danger"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>EMP002</td>
+                                            <td>Sarah Smith</td>
+                                            <td>Server</td>
+                                            <td>sarah@saycheese.com</td>
+                                            <td>+49 987 654 321</td>
+                                            <td>
+                                                <button class="btn btn-secondary"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-danger"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Add Employee Form -->
+                    <div class="add-employee-view" style="display:none;">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Add New Employee</div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Employee Information</div>
+                            </div>
+                            <div class="add-employee-form">
+                                <div class="form-group">
+                                    <label for="emp-name">Full Name</label>
+                                    <input type="text" id="emp-name" placeholder="Enter full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-email">Email Address</label>
+                                    <input type="email" id="emp-email" placeholder="Enter email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-phone">Phone Number</label>
+                                    <input type="tel" id="emp-phone" placeholder="Enter phone number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-position">Position</label>
+                                    <select id="emp-position" required>
+                                        <option value="">Select position</option>
+                                        <option value="chef">Chef</option>
+                                        <option value="server">Server</option>
+                                        <option value="manager">Manager</option>
+                                        <option value="host">Host/Hostess</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-wage">Hourly Wage (€)</label>
+                                    <input type="number" id="emp-wage" placeholder="Enter hourly wage" step="0.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-password">Initial Password</label>
+                                    <input type="password" id="emp-password" placeholder="Set initial password" required>
+                                </div>
+                                <div class="form-group" style="grid-column: span 2; justify-content: flex-end; flex-direction: row; gap: 10px;">
+                                    <button class="btn btn-secondary" id="cancel-add-employee"><i class="fas fa-times"></i> Cancel</button>
+                                    <button class="btn" id="save-employee"><i class="fas fa-save"></i> Save Employee</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Export Success Modal -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Export Successful</h2>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 48px; color: var(--dark-yellow); margin-bottom: 20px;">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <p>Salary breakdown and shift details have been successfully exported to Excel format.</p>
+                <p>Your download should start automatically.</p>
+                <button class="btn" style="margin-top: 20px; width: 100%;">
+                    <i class="fas fa-download"></i> Download Now
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div class="modal" id="notification-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Shift Reminder</h2>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 48px; color: var(--dark-yellow); margin-bottom: 20px;">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <p>Your shift at <strong>Say Cheese Restaurant</strong> is starting soon!</p>
+                <p><strong>Shift Details:</strong></p>
+                <div style="background: var(--light-yellow); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><i class="fas fa-calendar"></i> August 2, 2025</p>
+                    <p><i class="fas fa-clock"></i> 19:00 - 22:30</p>
+                    <p><i class="fas fa-user"></i> Head Chef</p>
+                </div>
+                <p>Please check in when you arrive at the restaurant.</p>
+                <button class="btn" style="margin-top: 20px; width: 100%;">
+                    <i class="fas fa-check-circle"></i> Check In Now
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title">Shift Ending Soon</div>
+            <div class="notification-message">Your shift ends in 15 minutes. Please prepare to check out.</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
